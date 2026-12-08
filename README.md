@@ -22,7 +22,6 @@ The system also provides an Admin Dashboard that allows administrators to manage
 
 - 🛏️ View Available Rooms
 - 📅 Book Hotel Rooms Online
-- 🆔 Generate Unique Booking ID
 - ❌ Cancel Bookings
 - 🔐 Admin Dashboard
 - 🏨 Manage Hotel Rooms
