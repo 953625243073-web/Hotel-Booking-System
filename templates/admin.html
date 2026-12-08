@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+    <h2>🏨 GrandStay Hotel - Admin</h2>
+
+    <div>
+
+        <a href="/">Home</a>
+        <a href="/rooms">Rooms</a>
+
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+    <h1>Admin Dashboard</h1>
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+
+            <h2>{{ total_rooms }}</h2>
+
+            <p>Total Rooms</p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h2>{{ booked_rooms }}</h2>
+
+            <p>Booked Rooms</p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h2>{{ available_rooms }}</h2>
+
+            <p>Available Rooms</p>
+
+        </div>
+
+    </div>
+
+
+    <h2>All Bookings</h2>
+
+
+    <div class="table-container">
+
+        <table>
+
+            <tr>
+
+                <th>Booking ID</th>
+
+                <th>Customer</th>
+
+                <th>Phone</th>
+
+                <th>Room</th>
+
+                <th>Check-in</th>
+
+                <th>Check-out</th>
+
+                <th>Guests</th>
+
+            </tr>
+
+
+            {% for booking in bookings %}
+
+            <tr>
+
+                <td>
+                    {{ booking["booking_id"] }}
+                </td>
+
+                <td>
+                    {{ booking["customer_name"] }}
+                </td>
+
+                <td>
+                    {{ booking["phone"] }}
+                </td>
+
+                <td>
+                    {{ booking["room_number"] }}
+                </td>
+
+                <td>
+                    {{ booking["checkin"] }}
+                </td>
+
+                <td>
+                    {{ booking["checkout"] }}
+                </td>
+
+                <td>
+                    {{ booking["guests"] }}
+                </td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+
+                <td colspan="7">
+                    No bookings yet.
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

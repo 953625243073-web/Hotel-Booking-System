@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Book Room</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+    <h2>🏨 GrandStay Hotel</h2>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/rooms">Rooms</a>
+        <a href="/cancel">Cancel Booking</a>
+    </div>
+
+</nav>
+
+
+<div class="form-container">
+
+    <h1>Book Your Room</h1>
+
+
+    <div class="selected-room">
+
+        <h2>{{ room["room_type"] }} Room</h2>
+
+        <p>
+            Room Number:
+            <strong>{{ room["room_number"] }}</strong>
+        </p>
+
+        <p>
+            Price:
+            <strong>₹{{ room["price"] }} / night</strong>
+        </p>
+
+        <p>
+            Capacity:
+            {{ room["capacity"] }} guest(s)
+        </p>
+
+        <p>
+            Facilities:
+            {{ room["facilities"] }}
+        </p>
+
+    </div>
+
+
+    <form action="{{ url_for('create_booking') }}"
+          method="POST">
+
+        <input type="hidden"
+               name="room_number"
+               value="{{ room['room_number'] }}">
+
+        <input type="hidden"
+               name="room_type"
+               value="{{ room['room_type'] }}">
+
+
+        <label>Customer Name</label>
+
+        <input type="text"
+               name="name"
+               placeholder="Enter your name"
+               required>
+
+
+        <label>Phone Number</label>
+
+        <input type="tel"
+               name="phone"
+               placeholder="Enter phone number"
+               required>
+
+
+        <label>Check-in Date</label>
+
+        <input type="date"
+               id="checkin"
+               name="checkin"
+               required>
+
+
+        <label>Check-out Date</label>
+
+        <input type="date"
+               id="checkout"
+               name="checkout"
+               required>
+
+
+        <label>Number of Guests</label>
+
+        <input type="number"
+               name="guests"
+               min="1"
+               max="{{ room['capacity'] }}"
+               required>
+
+
+        <button type="submit"
+                class="btn">
+
+            Confirm Booking
+
+        </button>
+
+    </form>
+
+</div>
+
+
+<script>
+
+const checkin =
+    document.getElementById("checkin");
+
+const checkout =
+    document.getElementById("checkout");
+
+
+checkin.addEventListener(
+    "change",
+    function() {
+
+        checkout.min = checkin.value;
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>

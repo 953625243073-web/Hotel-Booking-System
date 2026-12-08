@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Booking Confirmed</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+    <h2>🏨 GrandStay Hotel</h2>
+
+    <a href="/">Home</a>
+
+</nav>
+
+
+<div class="confirmation">
+
+    <div class="success-icon">
+        ✓
+    </div>
+
+    <h1>Booking Confirmed!</h1>
+
+    <p>
+        Your room has been successfully booked.
+    </p>
+
+
+    <div class="booking-details">
+
+        <h2>Booking Details</h2>
+
+        <p>
+            <strong>Booking ID:</strong>
+            {{ booking["booking_id"] }}
+        </p>
+
+        <p>
+            <strong>Name:</strong>
+            {{ booking["customer_name"] }}
+        </p>
+
+        <p>
+            <strong>Phone:</strong>
+            {{ booking["phone"] }}
+        </p>
+
+        <p>
+            <strong>Room:</strong>
+            {{ booking["room_type"] }}
+        </p>
+
+        <p>
+            <strong>Room Number:</strong>
+            {{ booking["room_number"] }}
+        </p>
+
+        <p>
+            <strong>Check-in:</strong>
+            {{ booking["checkin"] }}
+        </p>
+
+        <p>
+            <strong>Check-out:</strong>
+            {{ booking["checkout"] }}
+        </p>
+
+        <p>
+            <strong>Guests:</strong>
+            {{ booking["guests"] }}
+        </p>
+
+    </div>
+
+
+    <button class="btn"
+            onclick="window.print()">
+
+        Print Confirmation
+
+    </button>
+
+    <a href="/rooms"
+       class="btn">
+
+        Back to Rooms
+
+    </a>
+
+</div>
+
+</body>
+
+</html>

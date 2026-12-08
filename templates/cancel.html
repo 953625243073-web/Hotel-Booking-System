@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Cancel Booking</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+    <h2>🏨 GrandStay Hotel</h2>
+
+    <div>
+
+        <a href="/">Home</a>
+        <a href="/rooms">Rooms</a>
+
+    </div>
+
+</nav>
+
+
+<div class="form-container">
+
+    <h1>Cancel Booking</h1>
+
+    <p>
+        Enter your Booking ID.
+    </p>
+
+
+    <form method="POST"
+          action="/cancel-booking">
+
+        <label>Booking ID</label>
+
+        <input type="text"
+               name="booking_id"
+               placeholder="Example: HB12345"
+               required>
+
+        <button class="btn"
+                type="submit">
+
+            Cancel Booking
+
+        </button>
+
+    </form>
+
+
+    {% with messages =
+    get_flashed_messages(with_categories=true) %}
+
+        {% for category, message in messages %}
+
+            <div class="message {{ category }}">
+
+                {{ message }}
+
+            </div>
+
+        {% endfor %}
+
+    {% endwith %}
+
+</div>
+
+</body>
+
+</html>
