@@ -1,0 +1,16 @@
+services:
+
+  hotel-booking:
+
+    build: .
+
+    ports:
+      - "5000:5000"
+
+    volumes:
+      - hotel_data:/app
+
+
+volumes:
+
+  hotel_data:
